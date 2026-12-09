@@ -58,7 +58,7 @@ export function buildSchedule(start,end) {
   // windows are deliberately unknown until CME's final product schedule is reviewed.
   if(d<'2026-12-07'||d>'2027-12-31') {unknown.gold.push([wall(addDays(d,-1),'17:00',ct),wall(d,'17:00',ct)]);continue;}
   const pending=new Set(['2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-11-26','2027-12-24']);
-  if(pending.has(d)) unknown.gold.push([wall(addDays(d,-1),'17:00',ct),wall(d,'17:00',ct)]);
+  if(pending.has(d)) unknown.gold.push([wall(addDays(d,-1),'17:00',ct),wall(wd===5?addDays(d,2):d,'17:00',ct)]);
   else if(wd>0&&wd<6&&!['2026-12-25','2027-01-01'].includes(d)) add('gold',d,'17:00',d==='2026-12-24'?'12:45':'16:00',ct,true);
  }
  for(const row of rows) result[row.id]=merge(result[row.id]);

@@ -224,6 +224,7 @@ for base in (ROOT, ROOT / "dist"):
 
 # Isolated personal utility: deliberately outside commercial PAGES and sitemap.
 market_page = (ROOT / "templates/market-hours.html").read_text()
+market_page = re.sub(r'((?:src|href)=")(/assets/market-hours/[^"?]+)"', version_asset, market_page)
 for base in (ROOT, ROOT / "dist"):
     destination = base / "market-hours/index.html"
     destination.parent.mkdir(parents=True, exist_ok=True)

@@ -1,4 +1,4 @@
-import {rows,parts,dateIn,addDays,dayBounds,offsetLabel,buildSchedule,status,overlaps} from './engine.js';
+import {rows,parts,dateIn,addDays,dayBounds,offsetLabel,buildSchedule,status,overlaps} from './engine.js?v=20261209-2';
 import fallbackZones from './timezones.js';
 const $=id=>document.getElementById(id);
 const zoneKey='chambre17.market-hours.timezone',themeKey='chambre17.market-hours.theme';

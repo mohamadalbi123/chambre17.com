@@ -38,6 +38,7 @@ assert.equal(open('gold','2026-12-25T12:00:00Z').open,false);
 assert.equal(open('gold','2027-01-01T12:00:00Z').open,false);
 assert.equal(open('gold','2027-01-18T12:00:00Z').unknown,true);
 assert.equal(open('goldclosed','2027-01-18T12:00:00Z').unknown,true);
+assert.equal(open('gold','2027-06-19T12:00:00Z').unknown,true);
 assert.equal(open('gold','2027-01-18T23:00:00Z').open,true);
 assert.equal(open('gold','2029-01-05T12:00:00Z').unknown,true);
 assert.equal(open('regular','2029-01-05T15:00:00Z').unknown,true);
