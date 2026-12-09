@@ -37,3 +37,7 @@ FX bars are conventional local weekday activity windows. Weekends are excluded. 
 Run `python3 scripts/build_site.py`, `python3 scripts/check_site.py`, `node scripts/check_market_hours.mjs`, `node scripts/check_hero.mjs`, plus existing language/pricing/contact checks. Preview with `PREVIEW_PORT=8774 node scripts/preview.mjs`. Check desktop, tablet and iPhone-sized viewports, selection persistence across reloads, local reset, theme, pointer/keyboard exploration, date navigation, DST axis and live return. Browser checks do not substitute for testing on a physical iPhone.
 
 Commercial generated HTML, sitemap, robots, branding, hero assets, pricing, tracking and contact sources should have no diff. Stage only dashboard files and the two build/check integrations. Preserve private/unrelated files.
+
+## Simplified phone layout
+
+Market rows use native country flags, market-local clocks and compact status/countdowns. On phones the complete day fits the screen width, with cards stacked above their own timeline bars and repeated current-time lines. All/Forex/US stocks/Gold filters reduce the visible rows without changing calculations. Search and source details are collapsed initially. Desktop retains the aligned horizontal comparison. The clock badge and slider use the selected display timezone; row clocks use each market timezone.
