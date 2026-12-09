@@ -97,5 +97,10 @@ assert ORIGIN + '/sitemap.xml' in (ROOT / 'robots.txt').read_text()
 public = {'/' + str(p.relative_to(ROOT).parent).replace('.', '').strip('/') + '/' for p in ROOT.rglob('index.html')}
 public = {'/' if p == '//' else p for p in public}
 public.discard("/")  # The neutral entry is a noindex fallback; Vercel negotiates its language.
+utility = ROOT / 'market-hours/index.html'
+assert utility.exists(), "Missing isolated market-hours dashboard"
+assert '<meta name="robots" content="noindex,nofollow">' in utility.read_text()
+assert '/market-hours/' not in pages, "Private utility must stay outside the sitemap"
+public.discard('/market-hours/')
 assert public == set(pages), f"Public pages missing from sitemap: {public.symmetric_difference(pages)}"
 print(f"PASS: {len(pages)} pages; unique titles/descriptions; one H1 each; canonicals; reciprocal hreflang; JSON-LD; social metadata; links/assets; sitemap and robots.")

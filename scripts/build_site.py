@@ -222,6 +222,13 @@ fallback = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta nam
 for base in (ROOT, ROOT / "dist"):
     (base / 'index.html').write_text(fallback)
 
+# Isolated personal utility: deliberately outside commercial PAGES and sitemap.
+market_page = (ROOT / "templates/market-hours.html").read_text()
+for base in (ROOT, ROOT / "dist"):
+    destination = base / "market-hours/index.html"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(market_page)
+
 # No invented modification dates; Google does not require lastmod.
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sitemap += ''.join(f'  <url><loc>{ORIGIN}{path}</loc></url>\n' for path in sorted(PAGES)) + '</urlset>\n'
