@@ -38,6 +38,8 @@ Run `python3 scripts/build_site.py`, `python3 scripts/check_site.py`, `node scri
 
 Commercial generated HTML, sitemap, robots, branding, hero assets, pricing, tracking and contact sources should have no diff. Stage only dashboard files and the two build/check integrations. Preserve private/unrelated files.
 
-## Simplified phone layout
+## Essential daily view
 
-Market rows use native country flags, market-local clocks and compact status/countdowns. On phones the complete day fits the screen width, with cards stacked above their own timeline bars and repeated current-time lines. All/Forex/US stocks/Gold filters reduce the visible rows without changing calculations. Search and source details are collapsed initially. Desktop retains the aligned horizontal comparison. The clock badge and slider use the selected display timezone; row clocks use each market timezone.
+The visible dashboard contains the live clock, one timezone selector and six flag rows: Sydney, Tokyo, London, New York, US stocks and Gold. US overnight/pre/core/late segments share one row, preserving each source interval and color; its status names the active phase and counts down to that phase boundary. Daily maintenance is represented by gaps rather than separate rows. Unknown windows remain explicit and block predictions.
+
+The date picker, filters, duplicate headings, row-local clocks, explanatory legend and separate maintenance rows have been removed. Source and coverage details remain collapsed below the chart. Search, local timezone reset and theme controls are behind the gear button. Today’s timeline still supports pointer/keyboard exploration, with “Back to now” shown only while exploring. Phone rows align labels and bars side by side to keep all six markets in a short view without horizontal scrolling.

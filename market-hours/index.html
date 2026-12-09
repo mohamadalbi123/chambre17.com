@@ -14,34 +14,27 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/assets/market-hours/manifest.webmanifest?v=57ade860d0c8">
-  <link rel="stylesheet" href="/assets/market-hours/dashboard.css?v=465ef3badf02">
-  <script type="module" src="/assets/market-hours/dashboard.js?v=2d0419320fa4"></script>
+  <link rel="stylesheet" href="/assets/market-hours/dashboard.css?v=ac0aa3f91263">
+  <script type="module" src="/assets/market-hours/dashboard.js?v=ef2f072f0d18"></script>
 </head>
 <body>
 <main>
-  <header class="masthead"><span class="brand">CHAMBRE 17 <span>/ PERSONAL TOOLS</span></span><button id="theme" aria-pressed="false">Light mode</button></header>
-  <section class="intro"><div><h1>Market hours<span class="dot">.</span></h1><p class="subtitle">Your markets, in your time.</p></div><div class="clock-card"><span class="eyebrow">YOUR LOCAL TIME</span><time id="clock">—</time><span id="today">Loading your timezone…</span></div></section>
-  <section class="controls" aria-label="Dashboard settings">
-    <div class="timezone-controls"><label for="timezone">Your timezone</label><select id="timezone" aria-label="Select timezone"></select><p id="zone-label" role="status"></p><details id="timezone-search-panel"><summary>Change / search timezone</summary><label for="zone-search">Search timezones</label><input id="zone-search" type="search" placeholder="City or timezone…" autocomplete="off" aria-controls="timezone"><button id="local-zone">Use my local timezone</button><p id="zone-message" class="muted" role="status"></p></details></div>
-    <div class="date-controls"><label for="date">Day</label><div class="date-row"><button id="previous" aria-label="Previous day">←</button><input id="date" type="date" min="2026-12-07" max="2028-12-30"><button id="next" aria-label="Next day">→</button></div><button id="live" class="primary">Back to now</button><p id="selected" role="status"></p></div>
-  </section>
-  <p id="calendar-note" class="notice"></p>
-  <section class="timeline-panel" aria-label="Market session timeline">
-    <div class="panel-heading"><div><h2>Market sessions</h2><p id="day-label"></p></div><span id="mode" class="mode">● LIVE</span></div>
-    <div class="market-filters" role="group" aria-label="Show markets"><button data-filter="all" aria-pressed="true">All</button><button data-filter="forex" aria-pressed="false">Forex</button><button data-filter="equity" aria-pressed="false">US stocks</button><button data-filter="gold" aria-pressed="false">Gold</button></div>
-    <p class="timeline-help" id="timeline-help">Drag the marker or tap a session bar to explore. Market clocks show the selected moment in each city.</p>
-    <div class="chart-scroll" tabindex="0" aria-label="Scrollable market timeline">
-      <div id="chart" class="chart">
-        <div class="chart-head"><span class="market-label">MARKET / SESSION</span><div class="axis-wrap"><div id="axis" class="axis"></div><input id="cursor" type="range" min="0" max="1440" step="1" value="0" aria-label="Explore timeline time" aria-describedby="timeline-help"></div></div>
-        <div id="session-rows"></div>
-        <div class="cursor-plane" aria-hidden="true"><span id="time-badge" class="time-badge"></span><div id="time-line" class="time-line"></div></div>
-      </div>
+  <header class="top"><div><span class="brand">CHAMBRE 17</span><h1>Market hours</h1></div><div class="clock-card"><time id="clock">—</time><span id="today"></span></div></header>
+  <div class="timezone-bar">
+    <select id="timezone" aria-label="Select timezone"></select>
+    <details id="timezone-search-panel"><summary aria-label="Timezone and appearance settings">⚙</summary><div class="settings"><label for="zone-search">Search timezones</label><input id="zone-search" type="search" placeholder="City or timezone…" autocomplete="off" aria-controls="timezone"><button id="local-zone">Use my local timezone</button><button id="theme" aria-pressed="false">Light mode</button><p id="zone-message" role="status"></p></div></details>
+  </div>
+  <p id="zone-label" class="zone-label"></p>
+  <p id="calendar-note" class="notice" role="status"></p>
+  <section class="timeline-panel" aria-label="Today's market sessions">
+    <div class="chart" id="chart">
+      <div class="chart-head"><div class="marker-label"><span id="selected">Today</span><button id="live" hidden>Back to now</button></div><div class="axis-wrap"><div id="axis" class="axis"></div><input id="cursor" type="range" min="0" max="1440" step="1" value="0" aria-label="Explore today's timeline time"></div></div>
+      <div id="session-rows"></div>
     </div>
-    <div class="legend"><span><i class="overlap-key"></i> Forex overlap</span><span><i class="closed-key"></i> Scheduled closure</span><span><i class="unknown-key"></i> Holiday hours need review</span><span>Status and countdown refer to the selected time.</span></div>
-    <p id="dst-note" class="timeline-help"></p>
   </section>
+  <p class="footnote">Forex: reference sessions · US stocks: NYSE Arca · Gold: COMEX GC</p>
   <details class="schedule-details"><summary>Schedules, holiday coverage &amp; sources</summary><section class="notes" aria-label="Schedule coverage and sources">
-    <div><p class="eyebrow">KNOW WHAT THE CLOCK SHOWS</p><h2>Schedules, with context.</h2><p>This is a schedule clock, not a live exchange feed. Unexpected halts, broker restrictions and individual instrument availability are not reflected. The device clock and browser timezone database determine the displayed time.</p><p><strong>Calendar coverage:</strong> NYSE Arca: 7 December 2026–31 December 2028. GC: regular schedules through 2027, with verified Christmas 2026 and New Year 2027 exceptions. Other 2027 CME holiday windows show “Needs review” until their final product hours are reviewed. Outside coverage, exchange status is unavailable.</p><p><strong>iPhone:</strong> open this page in Safari, tap Share, then Add to Home Screen. Preferences stay on this device. An internet connection is needed to load the page; no offline cache hides schedule updates.</p></div>
+    <div><p>This is a schedule clock, not a live exchange feed. Unexpected halts, broker restrictions and individual instrument availability are not reflected. The device clock and browser timezone database determine the displayed time.</p><p><strong>Calendar coverage:</strong> NYSE Arca: 7 December 2026–31 December 2028. GC: regular schedules through 2027, with verified Christmas 2026 and New Year 2027 exceptions. Other 2027 CME holiday windows show “Needs review” until their final product hours are reviewed. Outside coverage, exchange status is unavailable.</p><p><strong>iPhone:</strong> open this page in Safari, tap Share, then Add to Home Screen. Preferences stay on this device. An internet connection is needed to load the page; no offline cache hides schedule updates.</p></div>
     <div class="source-list">
       <details><summary>US equities · NYSE Arca</summary><p>Since 6 December 2026, New York time: overnight 21:00–04:00, pre-market 04:00–09:30, regular 09:30–16:00, after-hours 16:00–20:00. Maintenance 20:00–21:00. Week runs Sunday evening to Friday evening. Overnight belongs to the next trading date. Published holidays and early closes are applied.</p><p>This is NYSE Arca, not a universal schedule for NYSE floor trading, Nasdaq or broker ATS overnight services. Your broker must support the venue and session.</p><a href="https://www.nyse.com/publicdocs/nyse/NYSE_Extended_Hours_Trading_FAQ.pdf" target="_blank" rel="noopener noreferrer">NYSE extended-hours FAQ ↗</a> · <a href="https://www.nyse.com/trade/hours-calendars" target="_blank" rel="noopener noreferrer">Holiday calendar ↗</a></details>
       <details><summary>Gold futures · COMEX GC</summary><p>The 100-troy-ounce GC contract on CME Globex: Sunday 17:00 through Friday 16:00 Chicago time, with a daily 16:00–17:00 break. Christmas Eve 2026 closes at 12:45 Chicago; Christmas and New Year’s Day are closed. GC is distinct from spot XAU/USD, CFDs and the 1-ounce gold contract.</p><p>CME says holiday hours are usually finalized about two weeks beforehand. Unreviewed holiday windows remain explicitly unavailable, including any countdown crossing them.</p><a href="https://www.cmegroup.com/markets/metals/precious/gold/specs" target="_blank" rel="noopener noreferrer">GC specifications ↗</a> · <a href="https://www.cmegroup.com/trading-hours" target="_blank" rel="noopener noreferrer">CME holiday hours ↗</a></details>
@@ -49,7 +42,7 @@
       <p class="reviewed">Sources reviewed 9 December 2026 · no market-data API</p>
     </div>
   </section></details>
-  <footer>CHAMBRE 17 <span>Global Market Hours · Personal dashboard</span></footer>
+
 </main>
 <noscript><p class="notice">Enable JavaScript to calculate sessions in your timezone. Exchange source links remain available above.</p></noscript>
 </body></html>
